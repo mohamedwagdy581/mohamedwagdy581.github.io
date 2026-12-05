@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Wagdy · Flutter & iOS Developer</title>
+<meta name="description" content="Flutter & iOS developer in Saudi Arabia. I build HR, payroll, booking and business systems that run on mobile, web and desktop from one codebase.">
+<meta property="og:title" content="Mohamed Wagdy · Flutter & iOS Developer">
+<meta property="og:description" content="I build the systems companies run on: HR, payroll, attendance and booking apps in Flutter.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohamedwagdy581.github.io/">
+<meta property="og:image" content="https://mohamedwagdy581.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mohamedwagdy581.github.io/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314213D'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='white' text-anchor='middle'%3EMW%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#14213D">
+<link rel="alternate" hreflang="ar" href="?lang=ar">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14213D; --ink-2:#4A5873; --paper:#F3F5F7; --white:#FFFFFF;
+  --line:#D5DBE3; --cobalt:#1F4FE0; --cobalt-soft:#E4EAFD;
+  --ok:#1E8A5B; --ok-soft:#E1F3EA; --wait:#B07A0C; --wait-soft:#FBF1DC;
+  --display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body:"Instrument Sans", "Helvetica Neue", system-ui, sans-serif;
+  --track:-.035em;
+  --wrap:1160px;
+}
+html[lang="ar"]{
+  --display:"IBM Plex Sans Arabic", "Geeza Pro", system-ui, sans-serif;
+  --body:"IBM Plex Sans Arabic", "Geeza Pro", system-ui, sans-serif;
+  --track:0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+html[lang="ar"] body{line-height:1.8}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.skip{position:absolute;inset-inline-start:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:6px;z-index:10}
+.skip:focus{inset-inline-start:8px}
+
+/* nav */
+header.top{position:sticky;top:0;z-index:5;background:rgba(243,245,247,.88);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.top.scrolled{border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 1rem var(--display)}
+.mark span.m{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--ink);color:#fff;font:800 .95rem "Bricolage Grotesque", system-ui, sans-serif;letter-spacing:-.02em}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;color:var(--ink-2);font-weight:500;font-size:.97rem}
+.nav ul a:hover{color:var(--ink)}
+.nav-end{display:flex;gap:10px;align-items:center}
+.lang{background:none;border:0;color:var(--ink);font:600 .95rem var(--body);cursor:pointer;padding:8px 10px;border-radius:8px}
+.lang:hover{background:var(--white)}
+.lang span{font-family:"IBM Plex Sans Arabic", system-ui, sans-serif}
+html[lang="ar"] .lang span{font-family:"Instrument Sans", system-ui, sans-serif}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:12px 20px;font:600 1rem var(--body);text-decoration:none;cursor:pointer;border:1.5px solid var(--ink);transition:background .15s,color .15s}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:var(--cobalt);border-color:var(--cobalt)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--white)}
+.nav .btn{padding:8px 14px;font-size:.92rem}
+
+/* hero */
+.hero{padding:72px 0 96px}
+.hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.kicker{font:600 1.15rem/1.2 var(--display);color:var(--cobalt);margin:0 0 20px}
+h1{font:800 clamp(2.6rem,5.6vw,4.6rem)/1.02 var(--display);letter-spacing:var(--track);margin:0 0 26px;max-width:12ch}
+html[lang="ar"] h1{font-weight:700;line-height:1.25;max-width:13ch}
+.lede{font-size:1.2rem;color:var(--ink-2);max-width:46ch;margin:0 0 34px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+
+/* approval demo */
+.demo{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 30px 60px -30px rgba(20,33,61,.28)}
+.demo-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}
+.demo-head h2{font:600 1.2rem/1.3 var(--display);margin:0 0 4px}
+.demo-head p{margin:0;color:var(--ink-2);font-size:.93rem}
+.status{flex:none;font-weight:600;font-size:.85rem;padding:6px 12px;border-radius:999px;background:var(--wait-soft);color:var(--wait);white-space:nowrap;transition:background .25s,color .25s}
+.status.done{background:var(--ok-soft);color:var(--ok)}
+.status.draft{background:var(--cobalt-soft);color:var(--cobalt)}
+.track{list-style:none;margin:0 0 22px;padding:0;display:grid}
+.track li{display:grid;grid-template-columns:28px 1fr auto;gap:14px;align-items:center;padding:11px 0;position:relative}
+.track li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:13px;top:38px;bottom:-12px;width:2px;background:var(--line);transition:background .3s}
+.track li.passed:not(:last-child)::after{background:var(--ok)}
+.dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--white);display:grid;place-items:center;transition:all .3s}
+.track li.current .dot{border-color:var(--cobalt);box-shadow:0 0 0 5px var(--cobalt-soft)}
+.track li.passed .dot{border-color:var(--ok);background:var(--ok)}
+.track li.passed .dot::after{content:"";width:10px;height:6px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:translateY(-1px) rotate(-45deg)}
+.track .role{font-weight:600}
+.track .what{display:block;color:var(--ink-2);font-size:.9rem;font-weight:400}
+.track time{color:var(--ink-2);font-size:.85rem;font-variant-numeric:tabular-nums}
+.demo-actions{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px}
+.demo-actions .btn{padding:10px 16px;font-size:.95rem}
+.demo-actions .btn:disabled{opacity:.45;cursor:default}
+.linkbtn{background:none;border:0;color:var(--ink-2);font:500 .92rem var(--body);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px}
+.demo-note{margin:16px 2px 0;font-size:.9rem;color:var(--ink-2)}
+
+/* sections */
+section.block{padding:96px 0;border-top:1px solid var(--line)}
+.sec-title{font:800 clamp(2rem,3.6vw,2.8rem)/1.1 var(--display);letter-spacing:var(--track);margin:0 0 14px}
+html[lang="ar"] .sec-title{font-weight:700;line-height:1.3}
+.sec-intro{color:var(--ink-2);max-width:60ch;margin:0 0 56px;font-size:1.1rem}
+
+/* case studies */
+.case{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;padding:44px 0;border-top:1px solid var(--line)}
+.case:first-of-type{border-top:0;padding-top:0}
+.case h3{font:700 1.75rem/1.2 var(--display);letter-spacing:calc(var(--track) / 2);margin:0 0 6px}
+.case .who{color:var(--cobalt);font-weight:600;margin:0 0 18px}
+.case p{margin:0 0 18px;max-width:60ch}
+.case ul.feat{margin:0;padding:0;padding-inline-start:1.1em;display:grid;gap:8px}
+.case ul.feat li::marker{color:var(--cobalt)}
+.facts{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:8px 24px;align-self:start}
+.facts dl{margin:0}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.facts div:last-child{border-bottom:0}
+.facts dt{color:var(--ink-2)}
+.facts dd{margin:0;font:700 1.05rem var(--display);text-align:end}
+.stack-line{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 .85rem "Instrument Sans", system-ui, sans-serif;padding:5px 11px;border-radius:8px;background:var(--cobalt-soft);color:var(--cobalt)}
+
+/* projects */
+.projects{border-top:1.5px solid var(--ink)}
+.proj{display:grid;grid-template-columns:240px 1fr 220px;gap:28px;align-items:baseline;padding:22px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .15s}
+.proj:hover{background:var(--white)}
+.proj h3{margin:0;font:700 1.2rem var(--display)}
+.proj p{margin:0;color:var(--ink-2)}
+.proj .tech{font:500 .9rem "Instrument Sans", system-ui, sans-serif;color:var(--ink);text-align:end}
+.proj:hover h3{color:var(--cobalt)}
+
+/* stack */
+.stack{display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.stack h3{font:700 1.1rem var(--display);margin:0 0 12px}
+.stack ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;color:var(--ink-2)}
+
+/* contact */
+.contact{background:var(--ink);color:#fff;padding:110px 0 70px}
+.contact .sec-title{color:#fff;max-width:18ch}
+.contact p{color:#B9C3D6;max-width:52ch;font-size:1.1rem;margin:0 0 36px}
+.mail{display:inline-block;font:700 clamp(1.4rem,3.4vw,2.4rem)/1.2 "Bricolage Grotesque", system-ui, sans-serif;letter-spacing:-.02em;color:#fff;text-decoration:none;border-bottom:3px solid var(--cobalt);padding-bottom:6px;direction:ltr}
+.mail:hover{border-bottom-color:#fff}
+.links{display:flex;gap:26px;margin-top:40px;flex-wrap:wrap}
+.links a{color:#fff;font-weight:600;text-decoration:none;opacity:.85}
+.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+footer.end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:90px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);color:#8E9AB3;font-size:.9rem}
+.contact :focus-visible{outline-color:#fff}
+
+@media (max-width:960px){
+  .hero .grid,.case{grid-template-columns:1fr;gap:40px}
+  .stack{grid-template-columns:1fr 1fr}
+  .proj{grid-template-columns:1fr;gap:6px}
+  .proj .tech{text-align:start;color:var(--cobalt)}
+  .nav ul{display:none}
+}
+@media (max-width:520px){
+  .wrap{padding:0 20px}
+  .hero{padding:40px 0 70px}
+  .stack{grid-template-columns:1fr}
+  .demo{padding:20px}
+  .track time{display:none}
+  section.block{padding:72px 0}
+  .mail{font-size:1.15rem;overflow-wrap:anywhere}
+  .nav .btn{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="wrap nav">
+    <a class="mark" href="#main"><span class="m">MW</span><span data-i18n="name">Mohamed Wagdy</span></a>
+    <nav data-i18n-label="navLabel" aria-label="Sections">
+      <ul>
+        <li><a href="#work" data-i18n="navWork">Work</a></li>
+        <li><a href="#projects" data-i18n="navProjects">Projects</a></li>
+        <li><a href="#stack" data-i18n="navStack">Stack</a></li>
+        <li><a href="#contact" data-i18n="navContact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-end">
+      <button class="lang" id="lang" type="button"><span lang="ar">عربي</span></button>
+      <a class="btn ghost" href="https://github.com/mohamedwagdy581">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap grid">
+      <div>
+        <p class="kicker" data-i18n="name">Mohamed Wagdy</p>
+        <h1 data-i18n="h1">I build the systems companies run on.</h1>
+        <p class="lede" data-i18n="lede">Flutter &amp; iOS developer in Saudi Arabia. I design and ship HR, payroll, attendance and booking systems that work on phones, browsers and office desktops from a single codebase, in Arabic and English.</p>
+        <div class="cta">
+          <a class="btn primary" href="#work" data-i18n="ctaWork">See my work</a>
+          <a class="btn ghost" href="#contact" data-i18n="ctaContact">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="demo" aria-labelledby="demo-title">
+        <div class="demo-head">
+          <div>
+            <h2 id="demo-title" data-i18n="demoTitle">October payroll run</h2>
+            <p data-i18n="demoSub">Head office, 48 employees</p>
+          </div>
+          <span class="status draft" id="status" aria-live="polite"></span>
+        </div>
+        <ol class="track" id="track">
+          <li><span class="dot" aria-hidden="true"></span><span class="role"><span data-i18n="r1">HR</span><span class="what" data-i18n="r1d">Prepares salaries and allowances</span></span><time></time></li>
+          <li><span class="dot" aria-hidden="true"></span><span class="role"><span data-i18n="r2">Finance manager</span><span class="what" data-i18n="r2d">Reviews totals and deductions</span></span><time></time></li>
+          <li><span class="dot" aria-hidden="true"></span><span class="role"><span data-i18n="r3">Admin</span><span class="what" data-i18n="r3d">Gives final approval</span></span><time></time></li>
+          <li><span class="dot" aria-hidden="true"></span><span class="role"><span data-i18n="r4">Accountant</span><span class="what" data-i18n="r4d">Pays and posts to the ledger</span></span><time></time></li>
+        </ol>
+        <div class="demo-actions">
+          <button class="btn primary" id="advance" type="button"></button>
+          <button class="linkbtn" id="reset" type="button" data-i18n="reset">Start over</button>
+        </div>
+        <p class="demo-note" data-i18n="demoNote">This is the approval chain from the ERP I built. Click through it the way each role would.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="work">
+    <div class="wrap">
+      <h2 class="sec-title" data-i18n="workTitle">Featured work</h2>
+      <p class="sec-intro" data-i18n="workIntro">My recent production work is private, built for a company in Saudi Arabia. I built both systems on my own, from the database to the release builds. The descriptions below leave out client code and data.</p>
+
+      <article class="case">
+        <div>
+          <h3 data-i18n="erpTitle">Enterprise HR, payroll &amp; accounting ERP</h3>
+          <p class="who" data-i18n="erpWho">Designed, built and maintained solo</p>
+          <p data-i18n="erpText">One system for the whole company. HR manages employees and documents, managers handle their teams, finance runs payroll and the books, and every employee has a self-service portal. Each of the seven roles sees its own dashboard, and the database itself enforces who can see what.</p>
+          <ul class="feat">
+            <li data-i18n="erpF1">Attendance that syncs automatically from Hikvision face and fingerprint devices</li>
+            <li data-i18n="erpF2">Leave requests with live balances, plus approval chains for leave, attendance fixes and payroll</li>
+            <li data-i18n="erpF3">Payroll runs, settlements, a chart of accounts, journal entries, a general ledger and a trial balance</li>
+            <li data-i18n="erpF4">Alerts before contracts, insurance and residency permits expire, and HR and finance forms exported to PDF</li>
+            <li data-i18n="erpF5">Arabic and English throughout, with Hijri dates on official forms</li>
+          </ul>
+          <div class="stack-line"><span class="chip">Flutter</span><span class="chip">BLoC</span><span class="chip">Clean Architecture</span><span class="chip">Supabase</span><span class="chip">PostgreSQL + RLS</span><span class="chip">Edge Functions</span></div>
+        </div>
+        <aside class="facts" data-i18n-label="erpFacts" aria-label="ERP in numbers">
+          <dl>
+            <div><dt data-i18n="fModules">Feature modules</dt><dd>27</dd></div>
+            <div><dt data-i18n="fRoles">User roles</dt><dd>7</dd></div>
+            <div><dt data-i18n="fLines">Lines of Dart</dt><dd>100K+</dd></div>
+            <div><dt data-i18n="fTests">Automated tests passing</dt><dd>800+</dd></div>
+            <div><dt data-i18n="fPlatforms">Platforms</dt><dd data-i18n="fPlatformsV">Android, iOS, Web, Windows, macOS</dd></div>
+          </dl>
+        </aside>
+      </article>
+
+      <article class="case">
+        <div>
+          <h3 data-i18n="bkTitle">Booking &amp; scheduling system</h3>
+          <p class="who" data-i18n="bkWho">Designed, built and shipped solo</p>
+          <p data-i18n="bkText">The office runs it as a Windows desktop app and the team carries it on their phones. Bookings live on a shared calendar, quotations come out as print-ready PDFs, and staff get a push notification when something changes.</p>
+          <ul class="feat">
+            <li data-i18n="bkF1">Add, edit, archive, restore and search bookings, and reassign the staff member credited</li>
+            <li data-i18n="bkF2">Quotation PDFs with 15% VAT, remaining-payment math and Hijri and Gregorian dates</li>
+            <li data-i18n="bkF3">Staff performance and commission reports</li>
+            <li data-i18n="bkF4">Admin and staff roles secured with row-level security, plus push notifications through FCM</li>
+          </ul>
+          <div class="stack-line"><span class="chip">Flutter</span><span class="chip">BLoC</span><span class="chip">Supabase</span><span class="chip">Firebase Messaging</span><span class="chip">PDF</span><span class="chip">Windows desktop</span></div>
+        </div>
+        <aside class="facts" data-i18n-label="bkFacts" aria-label="Booking system in numbers">
+          <dl>
+            <div><dt data-i18n="fDelivered">Delivered as</dt><dd data-i18n="fDeliveredV">Windows installer + mobile</dd></div>
+            <div><dt data-i18n="fTests2">Automated tests</dt><dd>70+</dd></div>
+            <div><dt data-i18n="fLangs">Languages</dt><dd data-i18n="fLangsV">Arabic, English</dd></div>
+            <div><dt data-i18n="fBackend">Backend</dt><dd>Supabase + Edge Functions</dd></div>
+          </dl>
+        </aside>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <div class="wrap">
+      <h2 class="sec-title" data-i18n="projTitle">Open-source projects</h2>
+      <p class="sec-intro" data-i18n="projIntro">Code you can read on GitHub. Each project shows a different part of how I work.</p>
+      <div class="projects">
+        <a class="proj" href="https://github.com/mohamedwagdy581/quran"><h3 data-i18n="p1">Quran &amp; Azkar</h3><p data-i18n="p1d">Full Hafs Quran reader with daily Azkar, a Tasbeeh counter and the 99 Names of Allah, in an Arabic-first interface.</p><span class="tech">Flutter, Cubit</span></a>
+        <a class="proj" href="https://github.com/mohamedwagdy581/tradebook"><h3>TradeBook</h3><p data-i18n="p2d">Business directory with phone OTP login, jobs, showcases, subscriptions and an admin panel.</p><span class="tech">Flutter, Firebase</span></a>
+        <a class="proj" href="https://github.com/mohamedwagdy581/training-task"><h3 data-i18n="p3">Store App</h3><p data-i18n="p3d">Shopping app with onboarding, login that refreshes its own tokens, a live product grid and favorites.</p><span class="tech">Flutter, BLoC, go_router</span></a>
+        <a class="proj" href="https://github.com/mohamedwagdy581/chat_me"><h3>ChatMe</h3><p data-i18n="p4d">Real-time messaging with Google sign-in, image messages and contacts.</p><span class="tech">Flutter, GetX, Firestore</span></a>
+        <a class="proj" href="https://github.com/mohamedwagdy581/ToDoList_iOS"><h3 data-i18n="p5">To-Do for iOS</h3><p data-i18n="p5d">Native task app with accounts, due dates and live sync across devices.</p><span class="tech">SwiftUI, MVVM, Firebase</span></a>
+        <a class="proj" href="https://github.com/mohamedwagdy581/RickAndMortyiOSApp"><h3 data-i18n="p6">Rick &amp; Morty for iOS</h3><p data-i18n="p6d">UIKit app written fully in code, with a generic, type-safe networking layer.</p><span class="tech">Swift, UIKit</span></a>
+        <a class="proj" href="https://github.com/mohamedwagdy581/map_task"><h3>Map Task</h3><p data-i18n="p7d">Google Maps with live location, route drawing and animated place search, built for a company in Kuwait.</p><span class="tech">Flutter, Google Maps</span></a>
+        <a class="proj" href="https://github.com/mohamedwagdy581/book_app"><h3>Bookly</h3><p data-i18n="p8d">Book discovery app organized by feature in a Clean Architecture layout.</p><span class="tech">Flutter, BLoC</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="stack">
+    <div class="wrap">
+      <h2 class="sec-title" data-i18n="stackTitle">What I work with</h2>
+      <p class="sec-intro" data-i18n="stackIntro">Over 4 years and 4+ companies, these are the tools I reach for to take a product from idea to release.</p>
+      <div class="stack">
+        <div><h3 data-i18n="s1">Apps</h3><ul><li>Flutter &amp; Dart</li><li>Swift, SwiftUI, UIKit</li><li data-i18n="s1c">Responsive desktop &amp; web</li><li data-i18n="s1d">Arabic RTL &amp; English</li></ul></div>
+        <div><h3 data-i18n="s2">Architecture</h3><ul><li>Clean Architecture</li><li>BLoC / Cubit, GetX, Provider</li><li>MVVM</li><li>get_it, go_router</li></ul></div>
+        <div><h3 data-i18n="s3">Backend</h3><ul><li>Supabase &amp; PostgreSQL</li><li data-i18n="s3b">Row-level security, RPC</li><li>Edge Functions</li><li>Firebase Auth, Firestore, FCM</li></ul></div>
+        <div><h3 data-i18n="s4">Shipping</h3><ul><li data-i18n="s4a">Unit &amp; widget tests</li><li data-i18n="s4b">PDF reports &amp; printing</li><li data-i18n="s4c">Maps &amp; location</li><li data-i18n="s4d">Hardware integrations</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2 class="sec-title" data-i18n="cTitle">Have a system your team needs?</h2>
+      <p data-i18n="cText">I'm open to full-time roles and freelance projects. Tell me what you're building.</p>
+      <a class="mail" href="mailto:mohamedwagdy2030@outlook.com">mohamedwagdy2030@outlook.com</a>
+      <div class="links">
+        <a id="wa" href="#" hidden data-i18n="whatsapp">WhatsApp</a>
+        <a href="https://www.linkedin.com/in/mohamed-wagdi-811683454">LinkedIn</a>
+        <a href="https://github.com/mohamedwagdy581">GitHub</a>
+      </div>
+      <footer class="end">
+        <span data-i18n="fName">Mohamed Wagdy, Saudi Arabia</span>
+        <span data-i18n="fRole">Flutter &amp; iOS Developer</span>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  // WhatsApp: international format, digits only (e.g. 9665XXXXXXXX). Leave empty to hide the link.
+  const WHATSAPP = "966546969881";
+
+  const AR = {
+    skip:"تخطَّ إلى المحتوى", name:"محمد وجدي", navLabel:"الأقسام",
+    navWork:"أعمالي", navProjects:"المشاريع", navStack:"الأدوات", navContact:"تواصل",
+    h1:"أبني الأنظمة التي تُدار بها الشركات.",
+    lede:"مطوّر Flutter و iOS في السعودية. أصمّم وأُطلق أنظمة الموارد البشرية والرواتب والحضور والحجوزات، تعمل على الجوال والمتصفح وأجهزة المكتب من كود واحد، بالعربية والإنجليزية.",
+    ctaWork:"شاهد أعمالي", ctaContact:"تواصل معي",
+    demoTitle:"مسيّر رواتب أكتوبر", demoSub:"المكتب الرئيسي، 48 موظفًا",
+    r1:"الموارد البشرية", r1d:"تجهّز الرواتب والبدلات",
+    r2:"المدير المالي", r2d:"يراجع الإجماليات والاستقطاعات",
+    r3:"المدير العام", r3d:"يعتمد المسيّر نهائيًا",
+    r4:"المحاسب", r4d:"يصرف الرواتب ويرحّلها إلى دفتر الأستاذ",
+    reset:"ابدأ من جديد",
+    demoNote:"هذه دورة الاعتماد الفعلية من نظام ERP الذي بنيته. جرّبها كما يفعل كل دور.",
+    workTitle:"أبرز أعمالي",
+    workIntro:"أغلب أعمالي الأخيرة خاصة، طوّرتها لشركة في السعودية. بنيت النظامين بمفردي، من قاعدة البيانات حتى نسخ الإصدار. الوصف التالي لا يتضمن كود العميل ولا بياناته.",
+    erpTitle:"نظام ERP للموارد البشرية والرواتب والمحاسبة", erpWho:"صمّمته وطوّرته وأديره بمفردي",
+    erpText:"نظام واحد للشركة كلها: الموارد البشرية تدير الموظفين ومستنداتهم، والمدراء يتابعون فرقهم، والمالية تدير الرواتب والحسابات، ولكل موظف بوابة خدمة ذاتية. لكل دور من الأدوار السبعة لوحة خاصة به، وقاعدة البيانات نفسها تحدد من يرى ماذا.",
+    erpF1:"حضور يتزامن تلقائيًا من أجهزة Hikvision للتعرّف على الوجه والبصمة",
+    erpF2:"طلبات إجازة برصيد محدَّث لحظيًا، ومسارات اعتماد للإجازات وتصحيح الحضور والرواتب",
+    erpF3:"مسيّرات رواتب ومخالصات، ودليل حسابات وقيود يومية ودفتر أستاذ وميزان مراجعة",
+    erpF4:"تنبيهات قبل انتهاء العقود والتأمين والإقامات، ونماذج للموارد البشرية والمالية بصيغة PDF",
+    erpF5:"عربي وإنجليزي بالكامل، مع التاريخ الهجري في النماذج الرسمية",
+    erpFacts:"نظام ERP بالأرقام",
+    fModules:"الوحدات", fRoles:"أدوار المستخدمين", fLines:"أسطر كود Dart", fTests:"اختبارات آلية ناجحة",
+    fPlatforms:"المنصات", fPlatformsV:"أندرويد، iOS، الويب، ويندوز، macOS",
+    bkTitle:"نظام الحجوزات والجدولة", bkWho:"صمّمته وطوّرته وأطلقته بمفردي",
+    bkText:"يعمل في المكتب كتطبيق ويندوز، ومع الفريق على الجوال. الحجوزات على تقويم مشترك، وعروض الأسعار تخرج كملفات PDF جاهزة للطباعة، ويصل للموظفين إشعار فوري عند أي تغيير.",
+    bkF1:"إضافة الحجوزات وتعديلها وأرشفتها واستعادتها والبحث فيها، ونقلها لموظف آخر",
+    bkF2:"عروض أسعار PDF بضريبة 15٪، مع حساب المبلغ المتبقي والتاريخين الهجري والميلادي",
+    bkF3:"تقارير أداء الموظفين وعمولاتهم",
+    bkF4:"صلاحيات للمدير والموظف محمية على مستوى قاعدة البيانات، وإشعارات فورية عبر FCM",
+    bkFacts:"نظام الحجوزات بالأرقام",
+    fDelivered:"يُسلَّم كـ", fDeliveredV:"مثبّت ويندوز + جوال", fTests2:"اختبارات آلية",
+    fLangs:"اللغات", fLangsV:"العربية، الإنجليزية", fBackend:"الخادم",
+    projTitle:"مشاريع مفتوحة المصدر", projIntro:"كود تقدر تقرأه على GitHub. كل مشروع يوضّح جانبًا مختلفًا من طريقتي في العمل.",
+    p1:"القرآن والأذكار", p1d:"قارئ كامل للمصحف برواية حفص، مع الأذكار اليومية والسبحة وأسماء الله الحسنى، بواجهة عربية أولًا.",
+    p2d:"دليل أعمال بتسجيل دخول برمز OTP، ووظائف ومعارض واشتراكات ولوحة تحكم للإدارة.",
+    p3:"تطبيق متجر", p3d:"تطبيق تسوّق بشاشات تعريفية، وتسجيل دخول يجدّد الجلسة تلقائيًا، وعرض حي للمنتجات والمفضلة.",
+    p4d:"محادثات فورية بتسجيل دخول جوجل، وإرسال صور، وقائمة جهات اتصال.",
+    p5:"قائمة مهام لـ iOS", p5d:"تطبيق مهام أصلي بحسابات ومواعيد تسليم ومزامنة فورية بين الأجهزة.",
+    p6:"Rick & Morty لـ iOS", p6d:"تطبيق UIKit مكتوب بالكامل بالكود، بطبقة شبكات عامة وآمنة الأنواع.",
+    p7d:"خرائط جوجل مع الموقع المباشر ورسم المسارات وبحث متحرك عن الأماكن، لصالح شركة في الكويت.",
+    p8d:"تطبيق لاكتشاف الكتب منظَّم حسب الميزات بمعمارية Clean Architecture.",
+    stackTitle:"الأدوات التي أعمل بها",
+    stackIntro:"خلال أكثر من 4 سنوات وفي أكثر من 4 شركات، هذه الأدوات التي أعتمد عليها لأنقل المنتج من فكرة إلى إصدار.",
+    s1:"التطبيقات", s1c:"سطح المكتب والويب المتجاوب", s1d:"العربية (RTL) والإنجليزية",
+    s2:"المعمارية", s3:"الخادم", s3b:"الأمان على مستوى الصفوف، RPC",
+    s4:"الإطلاق", s4a:"اختبارات الوحدات والواجهات", s4b:"تقارير PDF والطباعة", s4c:"الخرائط والموقع", s4d:"الربط مع الأجهزة",
+    cTitle:"عندك نظام يحتاجه فريقك؟",
+    cText:"متاح للوظائف بدوام كامل وللمشاريع المستقلة. أخبرني بما تبنيه.",
+    whatsapp:"واتساب", fName:"محمد وجدي، السعودية", fRole:"مطوّر Flutter و iOS",
+    title:"محمد وجدي · مطوّر Flutter و iOS"
+  };
+  const FLOW = {
+    en:{status:["Draft","Pending finance review","Pending admin approval","Approved","Paid"],
+        action:["Submit for review","Approve as finance manager","Approve as admin","Mark as paid","Paid"]},
+    ar:{status:["مسودة","بانتظار مراجعة المالية","بانتظار اعتماد الإدارة","معتمد","مدفوع"],
+        action:["إرسال للمراجعة","اعتماد كمدير مالي","اعتماد كمدير عام","تأكيد الصرف","تم الصرف"]}
+  };
+
+  const html = document.documentElement;
+  const textEls = [...document.querySelectorAll('[data-i18n]')];
+  const labelEls = [...document.querySelectorAll('[data-i18n-label]')];
+  const EN = {title: document.title};
+  textEls.forEach(el => EN[el.dataset.i18n] = el.textContent);
+  labelEls.forEach(el => EN[el.dataset.i18nLabel] = el.getAttribute('aria-label'));
+
+  let lang = 'en';
+  const langBtn = document.getElementById('lang');
+  function setLang(next, save){
+    lang = next;
+    const dict = next === 'ar' ? AR : EN;
+    html.lang = next; html.dir = next === 'ar' ? 'rtl' : 'ltr';
+    textEls.forEach(el => { const v = dict[el.dataset.i18n]; if (v) el.textContent = v; });
+    labelEls.forEach(el => { const v = dict[el.dataset.i18nLabel]; if (v) el.setAttribute('aria-label', v); });
+    document.title = dict.title;
+    langBtn.innerHTML = next === 'ar' ? '<span lang="en">English</span>' : '<span lang="ar">عربي</span>';
+    langBtn.setAttribute('aria-label', next === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
+    if (save) try { localStorage.setItem('lang', next); } catch(e) {}
+    render();
+  }
+  langBtn.addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar', true));
+
+  // approval demo
+  const items = [...document.querySelectorAll('#track li')];
+  const statusEl = document.getElementById('status');
+  const btn = document.getElementById('advance');
+  let at = 0;
+  const stamp = () => new Date().toLocaleTimeString(lang === 'ar' ? 'ar-SA' : 'en-US', {hour:'2-digit', minute:'2-digit'});
+  function render(){
+    items.forEach((li,i) => {
+      li.classList.toggle('passed', i < at);
+      li.classList.toggle('current', i === at);
+      if (i >= at) li.querySelector('time').textContent = '';
+    });
+    statusEl.className = 'status' + (at === 0 ? ' draft' : at >= 3 ? ' done' : '');
+    statusEl.textContent = FLOW[lang].status[at];
+    btn.textContent = FLOW[lang].action[at];
+    btn.disabled = at === 4;
+  }
+  btn.addEventListener('click', () => {
+    if (at >= 4) return;
+    items[at].querySelector('time').textContent = stamp();
+    at++; render();
+  });
+  document.getElementById('reset').addEventListener('click', () => { at = 0; render(); });
+
+  // WhatsApp link
+  if (WHATSAPP) { const wa = document.getElementById('wa'); wa.href = 'https://wa.me/' + WHATSAPP; wa.hidden = false; }
+
+  // initial language: ?lang= > saved choice > browser language
+  let start = new URLSearchParams(location.search).get('lang');
+  if (!start) try { start = localStorage.getItem('lang'); } catch(e) {}
+  if (!start) start = (navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'en';
+  setLang(start === 'ar' ? 'ar' : 'en', false);
+
+  const top = document.getElementById('top');
+  addEventListener('scroll', () => top.classList.toggle('scrolled', scrollY > 8), {passive:true});
+})();
+</script>
+</body>
+</html>

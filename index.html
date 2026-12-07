@@ -150,7 +150,38 @@ html[lang="ar"] .sec-title{font-weight:700;line-height:1.3}
 footer.end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:90px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);color:#8E9AB3;font-size:.9rem}
 .contact :focus-visible{outline-color:#fff}
 
+/* media: videos, galleries, lightbox */
+.media{grid-column:1/-1;margin-top:8px}
+.media h4{font:700 1.15rem var(--display);margin:0 0 6px}
+.media .hint{color:var(--ink-2);font-size:.93rem;margin:0 0 18px}
+.videos{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:40px}
+.videos figure{margin:0;background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.videos video{display:block;width:100%;aspect-ratio:1920/1032;background:var(--ink)}
+.videos figcaption{padding:14px 18px 16px}
+.videos figcaption b{display:block;font:600 1.02rem var(--display)}
+.videos figcaption span{color:var(--ink-2);font-size:.92rem}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.tabs button{border:1.5px solid var(--line);background:var(--white);color:var(--ink-2);font:600 .92rem var(--body);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.shots.phone{grid-template-columns:repeat(auto-fill,minmax(150px,190px))}
+.shot{all:unset;cursor:zoom-in;display:block;background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.shot:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(20,33,61,.45)}
+.shot:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+.shot img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:top}
+.shots.phone .shot img{aspect-ratio:9/19}
+.shot span{display:block;padding:10px 12px 12px;font-size:.88rem;color:var(--ink-2);line-height:1.45}
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(1400px,94vw);max-height:94vh}
+dialog.lb::backdrop{background:rgba(10,16,30,.86)}
+dialog.lb figure{margin:0;display:grid;gap:12px;justify-items:center}
+dialog.lb img{max-width:100%;max-height:82vh;border-radius:10px;background:#fff}
+dialog.lb figcaption{color:#fff;font-size:1rem;text-align:center}
+.lb-bar{display:flex;gap:10px;justify-content:center}
+.lb-bar button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:10px;padding:9px 16px;font:600 .95rem var(--body);cursor:pointer}
+.lb-bar button:hover{background:rgba(255,255,255,.24)}
+
 @media (max-width:960px){
+  .videos{grid-template-columns:1fr}
   .hero .grid,.case{grid-template-columns:1fr;gap:40px}
   .stack{grid-template-columns:1fr 1fr}
   .proj{grid-template-columns:1fr;gap:6px}
@@ -229,7 +260,7 @@ footer.end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;ma
   <section class="block" id="work">
     <div class="wrap">
       <h2 class="sec-title" data-i18n="workTitle">Featured work</h2>
-      <p class="sec-intro" data-i18n="workIntro">My recent production work is private, built for a company in Saudi Arabia. I built both systems on my own, from the database to the release builds. The descriptions below leave out client code and data.</p>
+      <p class="sec-intro" data-i18n="workIntro">My recent production work is private, built for a company in Saudi Arabia. I built both systems on my own, from the database to the release builds. The screens and recordings below are the real apps, with people's names and the company's branding blurred.</p>
 
       <article class="case">
         <div>
@@ -254,6 +285,24 @@ footer.end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;ma
             <div><dt data-i18n="fPlatforms">Platforms</dt><dd data-i18n="fPlatformsV">Android, iOS, Web, Windows, macOS</dd></div>
           </dl>
         </aside>
+        <div class="media">
+          <h4 data-i18n="vidTitle">See it running</h4>
+          <p class="hint" data-i18n="vidHint">Two real flows, recorded in the Windows app.</p>
+          <div class="videos">
+            <figure>
+              <video controls preload="none" playsinline poster="assets/video/payroll.jpg" aria-describedby="v1cap"><source src="assets/video/payroll.mp4" type="video/mp4"></video>
+              <figcaption id="v1cap"><b data-i18n="v1t">Payroll, from HR to final approval</b><span data-i18n="v1d">HR prepares the run and sends it for review, the finance manager approves it, then the admin gives final approval. 2 min.</span></figcaption>
+            </figure>
+            <figure>
+              <video controls preload="none" playsinline poster="assets/video/tasks.jpg" aria-describedby="v2cap"><source src="assets/video/tasks.mp4" type="video/mp4"></video>
+              <figcaption id="v2cap"><b data-i18n="v2t">A task, from manager to employee</b><span data-i18n="v2d">The direct manager assigns a task, the employee works on it and sends it for review, and the manager follows every step. 2.5 min.</span></figcaption>
+            </figure>
+          </div>
+          <h4 data-i18n="galTitle">Screens by role</h4>
+          <p class="hint" data-i18n="galHint">Each role gets its own dashboard and menu. Click a screen to enlarge it.</p>
+          <div class="tabs" role="tablist" id="erp-tabs" data-i18n-label="galTabs" aria-label="Roles"></div>
+          <div class="shots" id="erp-shots" role="tabpanel"></div>
+        </div>
       </article>
 
       <article class="case">
@@ -272,11 +321,16 @@ footer.end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;ma
         <aside class="facts" data-i18n-label="bkFacts" aria-label="Booking system in numbers">
           <dl>
             <div><dt data-i18n="fDelivered">Delivered as</dt><dd data-i18n="fDeliveredV">Windows installer + mobile</dd></div>
-            <div><dt data-i18n="fTests2">Automated tests</dt><dd>70+</dd></div>
+            <div><dt data-i18n="fTests2">Automated tests</dt><dd>69</dd></div>
             <div><dt data-i18n="fLangs">Languages</dt><dd data-i18n="fLangsV">Arabic, English</dd></div>
             <div><dt data-i18n="fBackend">Backend</dt><dd>Supabase + Edge Functions</dd></div>
           </dl>
         </aside>
+        <div class="media">
+          <h4 data-i18n="bkGal">Screens</h4>
+          <p class="hint" data-i18n="galHint2">Click a screen to enlarge it.</p>
+          <div class="shots" id="bk-shots"></div>
+        </div>
       </article>
     </div>
   </section>
@@ -328,6 +382,15 @@ footer.end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;ma
     </div>
   </section>
 </main>
+
+<dialog class="lb" id="lb" data-i18n-label="lbLabel" aria-label="Screenshot">
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <div class="lb-bar">
+    <button type="button" id="lb-prev" data-i18n="prev">Previous</button>
+    <button type="button" id="lb-close" data-i18n="close">Close</button>
+    <button type="button" id="lb-next" data-i18n="next">Next</button>
+  </div>
+</dialog>
 
 <script>
 (() => {
@@ -385,8 +448,60 @@ footer.end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;ma
     cTitle:"عندك نظام يحتاجه فريقك؟",
     cText:"متاح للوظائف بدوام كامل وللمشاريع المستقلة. أخبرني بما تبنيه.",
     whatsapp:"واتساب", fName:"محمد وجدي، السعودية", fRole:"مطوّر Flutter و iOS",
-    title:"محمد وجدي · مطوّر Flutter و iOS"
+    title:"محمد وجدي · مطوّر Flutter و iOS",
+    vidTitle:"شاهده وهو يعمل", vidHint:"مساران حقيقيان، مسجّلان من نسخة ويندوز.",
+    v1t:"مسيّر الرواتب من الموارد البشرية حتى الاعتماد النهائي",
+    v1d:"الموارد البشرية تجهّز المسيّر وترسله للمراجعة، يعتمده المدير المالي، ثم يعتمده المدير العام نهائيًا. دقيقتان.",
+    v2t:"مهمة من المدير المباشر إلى الموظف",
+    v2d:"المدير المباشر يُسند مهمة، والموظف يعمل عليها ويرسلها للمراجعة، والمدير يتابع كل خطوة. دقيقتان ونصف.",
+    galTitle:"الشاشات حسب الدور", galHint:"لكل دور لوحته وقائمته الخاصة. اضغط على أي شاشة لتكبيرها.", galTabs:"الأدوار",
+    bkGal:"الشاشات", galHint2:"اضغط على أي شاشة لتكبيرها.",
+    lbLabel:"صورة الشاشة", prev:"السابق", close:"إغلاق", next:"التالي"
   };
+  // Screens: [file, English caption, Arabic caption]
+  const ROLES = [
+    {id:'hr', en:'HR', ar:'الموارد البشرية', shots:[
+      ['erp/hr-dashboard','HR dashboard: headcount, new joiners and documents about to expire','لوحة الموارد البشرية: عدد الموظفين والجدد والمستندات القريبة من الانتهاء'],
+      ['erp/hr-payroll','Preparing a payroll run: basic salary, housing, transport and other allowances','تجهيز مسيّر الرواتب: الأساسي والسكن والنقل والبدلات الأخرى'],
+      ['erp/hr-forms','HR forms filled from employee data, with a PDF preview','نماذج الموارد البشرية تُعبّأ من بيانات الموظف مع معاينة PDF'],
+      ['erp/hr-alerts','Expiry alerts for contracts, IDs, passports and insurance','تنبيهات انتهاء العقود والهويات والجوازات والتأمين'],
+      ['erp/hr-dashboard-dark','The HR dashboard in English, dark mode','لوحة الموارد البشرية بالإنجليزية والوضع الداكن']]},
+    {id:'fin', en:'Finance manager', ar:'المدير المالي', shots:[
+      ['erp/fin-dashboard','Finance dashboard: payroll runs waiting for review and accounting indicators','لوحة المدير المالي: مسيّرات بانتظار المراجعة ومؤشرات محاسبية'],
+      ['erp/fin-forms','Ten finance forms on company letterhead: transfers, payment orders, invoices','عشرة نماذج مالية على ورق الشركة: تحويلات وأوامر صرف وفواتير'],
+      ['erp/fin-signature','Each user keeps an e-signature that is printed on approved forms','لكل مستخدم توقيع إلكتروني يُطبع على النماذج المعتمدة'],
+      ['erp/fin-team','The finance team and their open tasks','فريق المالية ومهامهم المفتوحة']]},
+    {id:'admin', en:'Admin', ar:'المدير العام', shots:[
+      ['erp/admin-dashboard','Admin dashboard: everything waiting for a decision','لوحة الإدارة: كل ما ينتظر قرارًا'],
+      ['erp/admin-payrolls','Payroll runs and the approval status of each','مسيّرات الرواتب وحالة اعتماد كل منها'],
+      ['erp/admin-accounts','Chart of accounts','دليل الحسابات'],
+      ['erp/admin-jobtitles','Job titles and levels for each department','المسميات الوظيفية ومستوياتها لكل قسم'],
+      ['erp/admin-leaves','Leave requests with their status and filters','طلبات الإجازات بحالاتها وفلاترها']]},
+    {id:'dm', en:'Direct manager', ar:'المدير المباشر', shots:[
+      ['erp/dm-dashboard','Direct manager dashboard: team workload and tasks due','لوحة المدير المباشر: عبء عمل الفريق والمهام المستحقة'],
+      ['erp/dm-assign','Assigning a task with priority, estimated time and weight','إسناد مهمة بالأولوية والوقت المقدّر والوزن'],
+      ['erp/dm-review','Reviewing a task the employee sent back','مراجعة مهمة أرسلها الموظف'],
+      ['erp/dm-attendance','The team\'s attendance for the month','حضور الفريق خلال الشهر']]},
+    {id:'emp', en:'Employee', ar:'الموظف', shots:[
+      ['erp/emp-dashboard','Employee home: tasks, requests and leave balance','الصفحة الرئيسية للموظف: المهام والطلبات ورصيد الإجازات'],
+      ['erp/emp-tasks','My tasks with progress and due dates','مهامي مع نسبة الإنجاز وتاريخ الاستحقاق'],
+      ['erp/emp-leave','Requesting leave against a live balance','طلب إجازة برصيد محدَّث'],
+      ['erp/emp-attendance','My attendance, synced from the fingerprint device','حضوري، متزامن من جهاز البصمة']]},
+    {id:'mob', en:'Mobile', ar:'الجوال', phone:true, shots:[
+      ['erp/m-dashboard','The admin dashboard on a phone','لوحة الإدارة على الجوال'],
+      ['erp/m-menu','The full menu on mobile','القائمة الكاملة على الجوال'],
+      ['erp/m-approvals','Approvals on the go','الموافقات من الجوال'],
+      ['erp/m-forms','Finance forms on mobile','النماذج المالية على الجوال']]}
+  ];
+  const BOOKING = [
+    ['booking/calendar','The bookings calendar with the month\'s events','تقويم الحجوزات مع أحداث الشهر'],
+    ['booking/dashboard','Dashboard: totals, upcoming and recent bookings','اللوحة: الإجماليات والحجوزات القادمة والأخيرة'],
+    ['booking/add','Adding a booking: client, venue, artist and payments','إضافة حجز: العميل والقاعة والفنان والدفعات'],
+    ['booking/summary','Booking details with a printable quotation','تفاصيل الحجز مع عرض سعر قابل للطباعة'],
+    ['booking/reports','Staff performance and commission report','تقرير أداء الموظفين وعمولاتهم'],
+    ['booking/search','Advanced search across all bookings','بحث متقدم في كل الحجوزات'],
+    ['booking/staff','Staff accounts and roles','حسابات الموظفين وأدوارهم']
+  ];
   const FLOW = {
     en:{status:["Draft","Pending finance review","Pending admin approval","Approved","Paid"],
         action:["Submit for review","Approve as finance manager","Approve as admin","Mark as paid","Paid"]},
@@ -414,6 +529,7 @@ footer.end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;ma
     langBtn.setAttribute('aria-label', next === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
     if (save) try { localStorage.setItem('lang', next); } catch(e) {}
     render();
+    renderGalleries();
   }
   langBtn.addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar', true));
 
@@ -440,6 +556,47 @@ footer.end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;ma
     at++; render();
   });
   document.getElementById('reset').addEventListener('click', () => { at = 0; render(); });
+
+  // galleries + lightbox
+  let role = 'hr', open = [], idx = 0;
+  const cap = s => s[lang === 'ar' ? 2 : 1];
+  function shotsInto(el, list, phone){
+    el.classList.toggle('phone', !!phone);
+    el.replaceChildren(...list.map((s, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'shot';
+      b.innerHTML = '<img loading="lazy" decoding="async" alt=""><span></span>';
+      b.querySelector('img').src = 'assets/' + s[0] + '-t.jpg';
+      b.querySelector('span').textContent = cap(s);
+      b.addEventListener('click', () => { open = list; idx = i; showLb(); lb.showModal(); });
+      return b;
+    }));
+  }
+  function renderGalleries(){
+    const tabs = document.getElementById('erp-tabs');
+    tabs.replaceChildren(...ROLES.map(r => {
+      const t = document.createElement('button');
+      t.type = 'button'; t.setAttribute('role', 'tab');
+      t.setAttribute('aria-selected', r.id === role);
+      t.textContent = r[lang];
+      t.addEventListener('click', () => { role = r.id; renderGalleries(); });
+      return t;
+    }));
+    const r = ROLES.find(x => x.id === role);
+    shotsInto(document.getElementById('erp-shots'), r.shots, r.phone);
+    shotsInto(document.getElementById('bk-shots'), BOOKING, false);
+  }
+  const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+  function showLb(){ const s = open[idx]; lbImg.src = 'assets/' + s[0] + '.jpg'; lbImg.alt = cap(s); lbCap.textContent = cap(s); }
+  const step = d => { idx = (idx + d + open.length) % open.length; showLb(); };
+  document.getElementById('lb-prev').addEventListener('click', () => step(-1));
+  document.getElementById('lb-next').addEventListener('click', () => step(1));
+  document.getElementById('lb-close').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') step(lang === 'ar' ? -1 : 1);
+    if (e.key === 'ArrowLeft') step(lang === 'ar' ? 1 : -1);
+  });
 
   // WhatsApp link
   if (WHATSAPP) { const wa = document.getElementById('wa'); wa.href = 'https://wa.me/' + WHATSAPP; wa.hidden = false; }

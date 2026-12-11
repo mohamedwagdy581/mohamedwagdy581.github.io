@@ -180,6 +180,7 @@ footer.end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;ma
 .shot:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
 .shot img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:top}
 .shots.phone .shot img{aspect-ratio:9/19}
+#th-shots.phone .shot img{aspect-ratio:9/16}
 .shot span{display:block;padding:10px 12px 12px;font-size:.88rem;color:var(--ink-2);line-height:1.45}
 dialog.lb{border:0;padding:0;background:transparent;max-width:min(1400px,94vw);max-height:94vh}
 dialog.lb::backdrop{background:rgba(10,16,30,.86)}
@@ -346,24 +347,32 @@ dialog.lb figcaption{color:#fff;font-size:1rem;text-align:center}
       <article class="case">
         <div>
           <h3 data-i18n="thTitle">Thimar: a fruit &amp; vegetable delivery platform</h3>
-          <p class="who"><span data-i18n="thWho">My own product; the code is private, shared on request</span> · <span class="badge" data-i18n="thBadge">In final testing</span></p>
+          <p class="who"><span data-i18n="thWho">My own product; the code is private, shared on request</span> · <span class="badge" data-i18n="thBadge">In closed testing on Google Play</span></p>
           <p data-i18n="thText">One platform for many shops. Customers order from the stores that deliver to their district, and each store runs its orders, products and offers from its own dashboard. Every store's data is isolated in the database, and prices are calculated on the server, so the app can't be tricked into a cheaper order.</p>
           <ul class="feat">
             <li data-i18n="thF1">Customer app: stores by district, a cart, an address pinned on the map, cash on delivery, order status that updates live, push notifications and Google sign-in</li>
             <li data-i18n="thF2">Store dashboard: new orders arrive with an alert, then move from accepted to delivered; products, offers, opening hours, delivery areas and staff invites</li>
             <li data-i18n="thF3">Platform admin: platform-wide numbers, and suspending or reopening a store</li>
+            <li data-i18n="thF5">Drivers: orders on offer go to the store's drivers and the first to take one gets it; an order is delivered only with the customer's code and a camera photo with its place and time, and the store tracks the cash each driver holds</li>
             <li data-i18n="thF4">Arabic and English, account deletion, and ratings and reorder after delivery</li>
           </ul>
           <div class="stack-line"><span class="chip">Flutter</span><span class="chip">Supabase</span><span class="chip">PostgreSQL + RLS</span><span class="chip">Realtime</span><span class="chip">Edge Functions</span><span class="chip">OpenStreetMap</span></div>
         </div>
         <aside class="facts" data-i18n-label="thFacts" aria-label="Thimar in brief">
           <dl>
-            <div><dt data-i18n="thApps">Apps</dt><dd data-i18n="thAppsV">Customer app + store dashboard</dd></div>
+            <div><dt data-i18n="thApps">Apps</dt><dd data-i18n="thAppsV">Customer &amp; driver app + store dashboard</dd></div>
             <div><dt data-i18n="fPlatforms2">Platforms</dt><dd data-i18n="fPlatformsV2">Android, iOS, Web, Windows, macOS</dd></div>
             <div><dt data-i18n="thModel">Model</dt><dd data-i18n="thModelV">Many stores, one platform</dd></div>
             <div><dt data-i18n="thCode">Overview</dt><dd><a href="https://github.com/mohamedwagdy581/thimar-showcase">GitHub</a></dd></div>
+            <div><dt data-i18n="thCase">Case study</dt><dd><a href="https://github.com/mohamedwagdy581/thimar-showcase/blob/main/case-study/thimar-case-study-en.pdf">English</a> · <a href="https://github.com/mohamedwagdy581/thimar-showcase/blob/main/case-study/thimar-case-study-ar.pdf">العربية</a></dd></div>
           </dl>
         </aside>
+        <div class="media">
+          <h4 data-i18n="galTitle">Screens by role</h4>
+          <p class="hint" data-i18n="thGalHint">One platform, four roles. The customer app has a dark theme too. Click a screen to enlarge it.</p>
+          <div class="tabs" role="tablist" id="th-tabs" data-i18n-label="galTabs" aria-label="Roles"></div>
+          <div class="shots" id="th-shots" role="tabpanel"></div>
+        </div>
       </article>
     </div>
   </section>
@@ -502,18 +511,19 @@ dialog.lb figcaption{color:#fff;font-size:1rem;text-align:center}
     v1d:"الموارد البشرية تجهّز المسيّر وترسله للمراجعة، يعتمده المدير المالي، ثم يعتمده المدير العام نهائيًا. دقيقتان.",
     v2t:"مهمة من المدير المباشر إلى الموظف",
     v2d:"المدير المباشر يُسند مهمة، والموظف يعمل عليها ويرسلها للمراجعة، والمدير يتابع كل خطوة. دقيقتان ونصف.",
-    galTitle:"الشاشات حسب الدور", galHint:"لكل دور لوحته وقائمته الخاصة. اضغط على أي شاشة لتكبيرها.", galTabs:"الأدوار",
+    galTitle:"الشاشات حسب الدور", galHint:"لكل دور لوحته وقائمته الخاصة. اضغط على أي شاشة لتكبيرها.", galTabs:"الأدوار", thGalHint:"منصة واحدة بأربعة أدوار، وتطبيق العميل فيه ثيم داكن أيضًا. اضغط على أي شاشة لتكبيرها.",
     bkGal:"الشاشات", galHint2:"اضغط على أي شاشة لتكبيرها.",
     lbLabel:"صورة الشاشة", prev:"السابق", close:"إغلاق", next:"التالي",
     navExp:"الخبرات",
-    thTitle:"ثمار: منصة لتوصيل الخضار والفاكهة", thWho:"منتجي الخاص؛ الكود خاص ويُشارك عند الطلب", thBadge:"في مرحلة الاختبار النهائي",
+    thTitle:"ثمار: منصة لتوصيل الخضار والفاكهة", thWho:"منتجي الخاص؛ الكود خاص ويُشارك عند الطلب", thBadge:"في الاختبار المغلق على Google Play",
     thText:"منصة واحدة لمتاجر كثيرة. العميل يطلب من المتاجر التي توصّل لحيّه، وكل متجر يدير طلباته ومنتجاته وعروضه من لوحته الخاصة. بيانات كل متجر معزولة في قاعدة البيانات، والأسعار تُحسب على الخادم فلا يمكن التلاعب بقيمة الطلب من التطبيق.",
     thF1:"تطبيق العميل: المتاجر حسب الحي، وسلة، وعنوان بدبوس على الخريطة، والدفع عند الاستلام، وحالة الطلب تتحدث لحظيًا، وإشعارات، ودخول بحساب جوجل",
     thF2:"لوحة المتجر: الطلب الجديد يصل بتنبيه ثم ينتقل من القبول حتى التسليم، مع المنتجات والعروض وساعات العمل ومناطق التوصيل ودعوة الموظفين",
     thF3:"أدمن المنصة: إحصائيات المنصة كلها، وإيقاف متجر أو إعادة تشغيله",
+    thF5:"المناديب: الطلب الجاهز يُعرض على مناديب المتجر وأول من يأخذه يصبح له، ولا يُسلَّم إلا بكود العميل وصورة من الكاميرا بمكانها ووقتها، ويتابع المتجر النقود مع كل مندوب",
     thF4:"عربي وإنجليزي، وحذف الحساب، والتقييم وإعادة الطلب بعد التسليم",
-    thFacts:"ثمار باختصار", thApps:"التطبيقات", thAppsV:"تطبيق العميل + لوحة المتاجر",
-    fPlatforms2:"المنصات", fPlatformsV2:"أندرويد، iOS، الويب، ويندوز، macOS", thModel:"الفكرة", thModelV:"متاجر كثيرة في منصة واحدة", thCode:"نظرة عامة",
+    thFacts:"ثمار باختصار", thApps:"التطبيقات", thAppsV:"تطبيق العميل والمندوب + لوحة المتاجر",
+    fPlatforms2:"المنصات", fPlatformsV2:"أندرويد، iOS، الويب، ويندوز، macOS", thModel:"الفكرة", thModelV:"متاجر كثيرة في منصة واحدة", thCode:"نظرة عامة", thCase:"دراسة الحالة",
     expTitle:"الخبرات", expIntro:"أطلق التطبيقات منذ 2021، من التدريب حتى بناء أنظمة شركة كاملة بمفردي.",
     j1d:"مايو 2025 – الآن", j1t:"مطوّر Flutter و iOS", j1o:"شركة في السعودية · جدة",
     j1x:"بنيت بمفردي نظام ERP للموارد البشرية والرواتب والمحاسبة ونظام الحجوزات المعروضين أعلاه، وأتابع تشغيلهما للشركة كلها.",
@@ -559,6 +569,35 @@ dialog.lb figcaption{color:#fff;font-size:1rem;text-align:center}
       ['erp/m-menu','The full menu on mobile','القائمة الكاملة على الجوال'],
       ['erp/m-approvals','Approvals on the go','الموافقات من الجوال'],
       ['erp/m-forms','Finance forms on mobile','النماذج المالية على الجوال']]}
+  ];
+  const TH_ROLES = [
+    {id:'customer', en:'Customer', ar:'العميل', phone:true, shots:[
+      ['thimar/home-{l}','Home: offers and categories in the customer\'s district','الرئيسية: العروض والأقسام في حي العميل'],
+      ['thimar/stores-{l}','The stores that deliver to the district','المتاجر التي توصّل للحي'],
+      ['thimar/checkout-{l}','Checkout, priced again on the server','إتمام الطلب، والسعر يُحسب على السيرفر'],
+      ['thimar/tracking-{l}','The order, live from the store to the door','متابعة الطلب لحظيًا حتى الباب'],
+      ['thimar/code-{l}','The delivery code the customer gives the driver','كود التسليم الذي يعطيه العميل للمندوب'],
+      ['thimar/dark-home-{l}','Home in the dark theme','الرئيسية بالثيم الداكن'],
+      ['thimar/dark-store-{l}','A store page in the dark theme','صفحة متجر بالثيم الداكن'],
+      ['thimar/dark-track-{l}','Order tracking in the dark theme','متابعة الطلب بالثيم الداكن']]},
+    {id:'driver', en:'Driver', ar:'المندوب', phone:true, shots:[
+      ['thimar/driver-offers-{l}','Orders on offer: the first driver to take one gets it','الطلبات المتاحة: أول مندوب يأخذ الطلب يصبح له'],
+      ['thimar/driver-delivery-{l}','Hand-over with the customer\'s code and a camera photo','التسليم بكود العميل وصورة من الكاميرا'],
+      ['thimar/driver-today-{l}','Today\'s deliveries and the cash still to hand in','توصيلات اليوم والنقود التي عليه للمتجر'],
+      ['thimar/dark-offers-{l}','Orders on offer in the dark theme','الطلبات المتاحة بالثيم الداكن'],
+      ['thimar/dark-delivery-{l}','Hand-over in the dark theme','التسليم بالثيم الداكن']]},
+    {id:'store', en:'Store dashboard', ar:'لوحة المتجر', shots:[
+      ['thimar/dash-orders-{l}','Orders arrive live and move from waiting to delivered','الطلبات تصل لحظيًا وتنتقل من الانتظار حتى التسليم'],
+      ['thimar/dash-order-{l}','An order: items, customer, address and its timeline','تفاصيل الطلب: المنتجات والعميل والعنوان ومراحله'],
+      ['thimar/dash-order-driver-{l}','Assigning an order to a driver, or moving it to another','إسناد الطلب لمندوب أو نقله لمندوب آخر'],
+      ['thimar/dash-drivers-{l}','Drivers: who is available, active orders and cash held','المناديب: المتاح منهم وطلباتهم والنقود التي معهم'],
+      ['thimar/dash-offers-{l}','Timed offers on products','عروض بوقت محدد على المنتجات'],
+      ['thimar/dash-reports-{l}','Sales reports','تقارير المبيعات'],
+      ['thimar/dash-settings-{l}','Store settings: hours, delivery areas and fees','إعدادات المتجر: المواعيد ومناطق التوصيل ورسومها']]},
+    {id:'admin', en:'Platform admin', ar:'أدمن المنصة', shots:[
+      ['thimar/admin-platform-{l}','Platform-wide numbers and every store, with its status','أرقام المنصة كلها وكل المتاجر وحالتها'],
+      ['thimar/admin-store-{l}','A store: approve it for the marketplace, invite its owner or suspend it','متجر: اعتماده في السوق ودعوة صاحبه أو إيقافه'],
+      ['thimar/admin-areas-{l}','Cities and districts the platform delivers to','المدن والأحياء التي تخدمها المنصة']]},
   ];
   const BOOKING = [
     ['booking/calendar','The bookings calendar with the month\'s events','تقويم الحجوزات مع أحداث الشهر'],
@@ -625,36 +664,42 @@ dialog.lb figcaption{color:#fff;font-size:1rem;text-align:center}
   document.getElementById('reset').addEventListener('click', () => { at = 0; render(); });
 
   // galleries + lightbox
-  let role = 'hr', open = [], idx = 0;
+  let role = 'hr', thRole = 'customer', open = [], idx = 0;
   const cap = s => s[lang === 'ar' ? 2 : 1];
+  const src = s => s[0].replace('{l}', lang);
   function shotsInto(el, list, phone){
     el.classList.toggle('phone', !!phone);
     el.replaceChildren(...list.map((s, i) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'shot';
       b.innerHTML = '<img loading="lazy" decoding="async" alt=""><span></span>';
-      b.querySelector('img').src = 'assets/' + s[0] + '-t.jpg';
+      b.querySelector('img').src = 'assets/' + src(s) + '-t.jpg';
       b.querySelector('span').textContent = cap(s);
       b.addEventListener('click', () => { open = list; idx = i; showLb(); lb.showModal(); });
       return b;
     }));
   }
-  function renderGalleries(){
-    const tabs = document.getElementById('erp-tabs');
-    tabs.replaceChildren(...ROLES.map(r => {
+  function tabsInto(el, roles, current, pick){
+    el.replaceChildren(...roles.map(r => {
       const t = document.createElement('button');
       t.type = 'button'; t.setAttribute('role', 'tab');
-      t.setAttribute('aria-selected', r.id === role);
+      t.setAttribute('aria-selected', r.id === current);
       t.textContent = r[lang];
-      t.addEventListener('click', () => { role = r.id; renderGalleries(); });
+      t.addEventListener('click', () => { pick(r.id); renderGalleries(); });
       return t;
     }));
+  }
+  function renderGalleries(){
+    tabsInto(document.getElementById('erp-tabs'), ROLES, role, id => { role = id; });
+    tabsInto(document.getElementById('th-tabs'), TH_ROLES, thRole, id => { thRole = id; });
     const r = ROLES.find(x => x.id === role);
+    const th = TH_ROLES.find(x => x.id === thRole);
     shotsInto(document.getElementById('erp-shots'), r.shots, r.phone);
     shotsInto(document.getElementById('bk-shots'), BOOKING, false);
+    shotsInto(document.getElementById('th-shots'), th.shots, th.phone);
   }
   const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
-  function showLb(){ const s = open[idx]; lbImg.src = 'assets/' + s[0] + '.jpg'; lbImg.alt = cap(s); lbCap.textContent = cap(s); }
+  function showLb(){ const s = open[idx]; lbImg.src = 'assets/' + src(s) + '.jpg'; lbImg.alt = cap(s); lbCap.textContent = cap(s); }
   const step = d => { idx = (idx + d + open.length) % open.length; showLb(); };
   document.getElementById('lb-prev').addEventListener('click', () => step(-1));
   document.getElementById('lb-next').addEventListener('click', () => step(1));
